@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Un Jardín Para Rosmely 🌷</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Georgia,serif;background:#000;color:#fff;touch-action:none;overscroll-behavior:none;position:fixed;width:100%}
+#cielo{position:fixed;inset:0;background:linear-gradient(#b388ff 0%,#ff8fab 22%,#ffaf7b 38%,#ffb75e 48%,#ff8c69 55%,#2d1a2e 55.5%,#000 56%);z-index:1}
+#cieloFoto{position:fixed;inset:0;background:linear-gradient(#ff9a8b,#ffb75e);z-index:1;opacity:0;transition:opacity 2s}
+#sol{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);width:100px;height:100px;background:radial-gradient(circle,#fff8d6 0%,#ffe66d 40%,#ff9a3d 100%);border-radius:50%;box-shadow:0 0 60px 25px rgba(255,180,80,.85);z-index:2;pointer-events:none}
+#escena{position:fixed;inset:0;z-index:3;perspective:900px;perspective-origin:50% 38%;overflow:hidden;contain:layout paint;touch-action:none}
+#mundo{position:absolute;left:50%;top:55%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+#suelo{position:absolute;width:1400px;height:1400px;left:-700px;top:-150px;transform:rotateX(72deg) translateZ(0);transform-origin:top center;background:linear-gradient(#3a5a1a,#4a7020 30%,#6b9a2d 55%,#8ac43a 100%);will-change:transform;contain:paint;cursor:pointer}
+.tulipan{position:absolute;transform-style:preserve-3d;width:70px;height:90px;margin-left:-35px;margin-top:-90px;cursor:pointer;will-change:transform;touch-action:none}
+.tulipan .card{position:absolute;left:50%;bottom:8px;transform:translateX(-50%) rotateX(-72deg) translateZ(0);transform-origin:bottom center;text-align:center;will-change:transform;pointer-events:auto}
+.tulipan .flor{font-size:1em;line-height:.9;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));pointer-events:auto}
+.tulipan .tallo{width:5px;height:1.1em;background:#1e5a1e;margin:0 auto;border-radius:4px}
+.tulipan.semilla .card{animation:latido 1.4s infinite}
+.tulipan.capullo .card{animation:latido2 1s infinite}
+.tulipan.capullo.seleccionado .card{animation:latido2 .55s infinite}
+.tulipan.capullo.seleccionado .flor{filter:drop-shadow(0 0 10px rgba(255,230,109,.95)) drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.tulipan.flor .card{animation:none}
+@keyframes latido{0%,100%{transform:translateX(-50%) rotateX(-72deg) scale(1)}50%{transform:translateX(-50%) rotateX(-72deg) scale(1.12)}}
+@keyframes latido2{0%,100%{transform:translateX(-50%) rotateX(-72deg) scale(1)}50%{transform:translateX(-50%) rotateX(-72deg) scale(1.18)}}
+#regaderaMini{position:fixed;font-size:48px;z-index:35;display:none;transition:left .7s ease,top .7s ease;pointer-events:none;will-change:left,top}
+#titulo{position:fixed;top:8px;left:0;right:0;z-index:20;text-align:center;pointer-events:none}
+h1{font-size:25px;margin:0;text-shadow:0 2px 8px rgba(0,0,0,.7);line-height:1.1}
+#progreso{position:fixed;top:98px;left:50%;transform:translateX(-50%);z-index:20;background:#fff;color:#b1003a;padding:7px 13px;border-radius:30px;font-weight:bold;font-size:14px;white-space:nowrap}
+#mensaje{position:fixed;left:12px;right:12px;top:132px;z-index:60;display:none;background:#fff;color:#333;padding:15px;border-radius:18px;font-size:18px;line-height:1.5;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.45);pointer-events:none;max-height:32vh;overflow-y:auto}
+#mensaje b{color:#b1003a}
+#herramientas{position:fixed;bottom:12px;left:0;right:0;z-index:40;display:flex;justify-content:center;gap:9px;padding:0 10px;padding-bottom:env(safe-area-inset-bottom)}
+.herr{flex:1;max-width:150px;min-height:58px;padding:13px 6px;border-radius:20px;border:3px solid #fff;font-size:15px;font-weight:bold;cursor:pointer;color:#fff;touch-action:manipulation}
+.herr.activo{transform:scale(1.06);box-shadow:0 0 0 3px #ffe66d}
+#btnSemilla{background:#6d4c41}
+#btnRegar{background:#0288d1}
+#btnFlorecer{background:#c2185b;display:none}
+#ayuda{position:fixed;top:118px;left:50%;transform:translateX(-50%);z-index:20;background:rgba(0,0,0,.55);padding:6px 11px;border-radius:20px;font-size:11px;white-space:nowrap;text-align:center;pointer-events:none}
+#final{position:fixed;inset:0;z-index:50;display:none;background:rgba(0,0,0,.75);overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+#final-card{background:#fff8f0;color:#333;padding:26px;border-radius:22px;max-width:460px;width:100%;margin:18px auto;font-size:18px;line-height:1.7;text-align:left}
+#final-card h2{text-align:center;color:#b1003a;margin:0 0 10px;font-size:27px;line-height:1.2}
+#final-card h3{color:#b1003a;text-align:center}
+.recuerdo{background:#fff;border-left:4px solid #ff4d6d;padding:11px 13px;border-radius:10px;margin:11px 0;font-style:italic}
+.btn{width:100%;padding:15px;font-size:18px;background:#b1003a;color:#fff;border:none;border-radius:30px;margin-top:10px;cursor:pointer;touch-action:manipulation}
+.gota,.petalo{position:fixed;z-index:36;pointer-events:none;will-change:transform,opacity}
+.gota{font-size:22px}
+.petalo{top:-20px;font-size:19px;z-index:60}
+@keyframes caerRespaldo{to{transform:translateY(110vh) rotate(340deg);opacity:0}}
+@keyframes caerGotaRespaldo{to{transform:translateY(42vh);opacity:0}}
+</style>
+</head>
+<body>
+<div id="cielo"></div><div id="cieloFoto"></div><div id="sol"></div>
+<div id="escena"><div id="mundo"><div id="suelo"></div></div></div>
+<div id="regaderaMini">🪴</div>
+<div id="titulo"><h1>🌷 Un Jardín Para<br>Usted, Rosmely</h1></div>
+<div id="progreso">🌱 Sembradas: 0 | Capullos: 0 | Florecidas: 0 / 60</div>
+<div id="mensaje"></div>
+<div id="herramientas">
+<button id="btnSemilla" class="herr" type="button">🌰<br>SEMILLAS</button>
+<button id="btnRegar" class="herr" type="button">💧<br>REGADERA</button>
+<button id="btnFlorecer" class="herr" type="button">🌸<br>FLORECER</button>
+</div>
+<div id="ayuda">👆 Toca el suelo para sembrar &nbsp;|&nbsp; Arrastrá para mover</div>
+
+<div id="final"><div id="final-card">
+<h2>🌸 ¡Nuestro Jardín Floreció! 🌸</h2>
+<p style="text-align:center"><b>Para usted, mi amorcito.</b></p>
+<p>Amorcito, ¿se acuerda cuando todo esto estaba vacío? Así estaba mi corazón antes de conocerla.</p>
+<p>Porque <b>usted me gustó desde que la vi.</b> Su sonrisa, su carita tan linda, su forma de ser tan dulce. Desde ese día supe que usted era especial, y empecé a enamorarme de usted sin darme cuenta.</p>
+<div class="recuerdo">Por eso en los primeros días yo era tan aplicado. Era el primero en responder, entregaba todo, hasta terminaba la tarea en clases. Todo para que usted me notara, porque me encantaba verla y estar cerca de usted.</div>
+<p>Y un día le escribí un “Hola”. Y cuando regresé ¡tenía ocho mensajes de usted! Ahí supe que algo bonito estaba empezando entre nosotros dos. Mi corazón latía rapidísimo.</p>
+<p>Y luego descubrió que yo era Ángel. Y empezamos a bromear, a hablar todos los días, a reírnos juntos. Y cada día yo me enamoraba más de usted.</p>
+<p>Me acuerdo que le dije: <i>“¿Qué apostamos a que la hago reír?”</i> Y empecé a platicar con usted hasta que la hice reír. Y le dije: <i>“Ya gané, ¿qué me va a dar?”</i> Y seguimos hablando, felices, solo usted y yo.</p>
+<div class="recuerdo">A eso de las dos de la mañana estábamos hablando sin darnos cuenta de la hora. Solo usted y yo, hablando de todo. Y me preguntó si yo tomaba. Y le dije que no, que a lo único que le hacía era a la Shakalaka. Y me dijo: “Entonces eso se ganó por hacerme reír”. Y le dije que fuera, pero una de chocolate. Y al siguiente día usted me dio una, nada más que bien batida porque andaba corriendo con ella. Y nos reímos un montón, solo nosotros dos.</div>
+<p>Ese día amanecimos hablando. Y ya luego usted me escribía en la mañana diciéndome buenos días. Y eso me alegraba todo el día, amorcito. Solo con ver su mensaje, ya mi día era bonito.</p>
+<p>Y desde ahí noté que yo le gustaba. Y empecé a coquetearle, a decirle piropos, porque usted se merece todos los piropos del mundo. Y cada vez que usted me respondía, yo me enamoraba más.</p>
+<p>Y un día usted me hizo ojitos. Y yo a cada rato disimulaba solo para verla más de cerca, porque me encantaba verla. Y sentía que usted también me miraba con ese cariño tan lindo.</p>
+<p>Ese día al regresar me puso usted: <i>“Qué hermoso se ve estudiando, más esa voz que tiene”.</i> Y yo me quedé así 🥹, con el corazón a mil, tan feliz. Ahí supe que usted también se estaba enamorando de mí.</p>
+<p>Y le dije: <b>“Rosmely, ¿yo le gusto?”</b> Y me dijo con esa voz tan linda: <i>“Es que es su voz, me desconcentra y me pone nervioso. Y me dan ganas que me dijera amor con esa voz”.</i></p>
+<p>Y me confesó que yo le gusté desde el día que nos presentamos. Que desde ese día usted también ya se estaba enamorando de mí. Y me dijo que ese día lo primero que pensó fue:</p>
+<h3>“Ya conseguí a mi Angelito” ✨</h3>
+<p>Y yo, amorcito, desde ese día supe que usted era mi jardín entero. Mi flor más bonita. Que nos enamoramos los dos, al mismo tiempo, sin decirnos nada.</p>
+<p>Por eso hoy le regalo estos 60 tulipanes. Cada uno es una sonrisa suya, una risa, una Shakalaka, un ojito, una voz tan linda, un buenos días. Cada uno es un pedacito de cómo me enamoré de usted y usted de mí.</p>
+<p style="text-align:center"><b>Nuestra fecha: 10 de Marzo ❤️</b><br>La fecha en que mi corazón encontró su hogar.</p>
+<p style="text-align:right">Con todo mi amor,<br><b>Su Angelito</b></p>
+<button class="btn" id="btnLluvia" type="button">Hacer llover pétalos 🌸</button>
+</div></div>
+
+<script>
+var mundo=document.getElementById('mundo');
+var suelo=document.getElementById('suelo');
+var mensajeEl=document.getElementById('mensaje');
+var progresoEl=document.getElementById('progreso');
+var btnSemilla=document.getElementById('btnSemilla');
+var btnRegar=document.getElementById('btnRegar');
+var btnFlorecer=document.getElementById('btnFlorecer');
+var mini=document.getElementById('regaderaMini');
+var finalEl=document.getElementById('final');
+var cieloFoto=document.getElementById('cieloFoto');
+var modo=''; var sembradas=0, capullos=0, florecidas=0, total=60;
+var tulipanes=[], tutorial=true, pasoTutorial=0, juegoTerminado=false;
+var capulloSeleccionado=null;
+var rotY=-8, tilt=0, zoom=1, panX=0, panY=0;
+var flores=['🌷','🌹','🌸','🌺','💐'];
+var frases=["1. Eres bellísima, amorcito","2. Eres mi sol en las mañanas","3. Eres mi paz cuando todo es caos","4. Me encanta tu sonrisa","5. Eres mi lugar favorito del mundo","6. Eres mi sueño hecho realidad","7. Eres tan linda que me desconcentras","8. Eres mi todo","9. Eres mi princesa hermosa","10. Me haces tan feliz","11. Eres mi primavera","12. Eres perfecta para mí","13. Eres mi mejor decisión","14. Eres mi corazón","15. Eres mi ilusión más bonita","16. Eres mi vida entera","17. Eres mi cielo","18. Eres mi amor bonito","19. Eres mi hogar","20. Eres mi calma","21. Eres mi motivo de sonreír","22. Eres mi mundo entero","23. Eres mi tesoro más grande","24. Eres mi luz","25. Eres mi estrella","26. Eres mi destino","27. Eres mi felicidad","28. Eres mi angelito","29. Amo tu voz, me enamora","30. Amo tus ojitos tan lindos","31. Amo cuando me haces ojitos","32. Amo tus buenos días","33. Amo hablar contigo hasta tarde","34. Amo hacerte reír","35. Amo tu risa, es mi favorita","36. Amo tu carita tan linda","37. Amo tu forma de ser tan dulce","38. Amo cuando me dices amorcito","39. Eres la niña de mis ojos","40. Eres mi flor más bonita","41. Contigo todo es más bonito","42. Contigo quiero todo","43. Quiero cuidarte siempre","44. Quiero hacerte feliz siempre","45. Eres mi persona favorita","46. No hay nadie como tú","47. Tú y yo, siempre","48. Me enamoré de ti desde que te vi","49. Me enamoro más de ti cada día","50. Tú me gustas muchísimo","51. Tú eres mi debilidad bonita","52. Eres mi primer pensamiento del día","53. Eres mi último pensamiento de la noche","54. Gracias por existir, amorcito","55. Gracias por elegirme","56. Eres lo mejor que me pasó","57. Eres mi 10 de Marzo favorito","58. Eres mi Shakalaka de chocolate","59. Eres mi jardín entero","60. Y al final, siempre eres tú, mi Rosmely ❤️"];
+var msgTimer=null;
+function mostrar(txt,tiempo){
+  mensajeEl.style.display='block'; mensajeEl.innerHTML=txt;
+  if(msgTimer) clearTimeout(msgTimer);
+  if(tiempo!==0) msgTimer=setTimeout(function(){mensajeEl.style.display='none'}, tiempo||4500);
+}
+function elegir(m){
+  if(juegoTerminado) return;
+  modo=m;
+  btnSemilla.classList.toggle('activo',m==='semilla');
+  btnRegar.classList.toggle('activo',m==='regar');
+}
+function siguientePaso(){
+  if(juegoTerminado) return;
+  if(capullos>0) return;
+  if(sembradas>=total){ elegir('regar'); return; }
+  var haySemillaSinRegar=false;
+  for(var i=0;i<tulipanes.length;i++) if(tulipanes[i].estado==='semilla'){haySemillaSinRegar=true;break;}
+  elegir(haySemillaSinRegar?'regar':'semilla');
+}
+function seleccionarCapullo(t){
+  if(capulloSeleccionado && capulloSeleccionado.el) capulloSeleccionado.el.classList.remove('seleccionado');
+  capulloSeleccionado=t;
+  if(t && t.el) t.el.classList.add('seleccionado');
+}
+btnSemilla.addEventListener('click',function(e){e.stopPropagation(); elegir('semilla')});
+btnRegar.addEventListener('click',function(e){e.stopPropagation(); elegir('regar')});
+btnFlorecer.addEventListener('click',function(e){e.stopPropagation(); florecerCapullo()});
+document.getElementById('btnLluvia').addEventListener('click',function(){lluvia(20)});
+function actualizar(){
+  progresoEl.textContent='🌱 Sembradas: '+sembradas+' | Capullos: '+capullos+' | Florecidas: '+florecidas+' / 60';
+  var hay=false;
+  for(var i=0;i<tulipanes.length;i++) if(tulipanes[i].estado==='capullo'){hay=true;break;}
+  btnFlorecer.style.display=hay?'block':'none';
+}
+var iniciado=false;
+function iniciar(){
+  if(iniciado) return; iniciado=true;
+  setTimeout(function(){
+    mostrar('<b>Hola amorcito 💕</b><br>Vamos a crear un jardín, solo usted y yo.',4000);
+    setTimeout(function(){
+      if(tutorial){ mostrar('<b>Paso 1:</b><br>Toca el botón de <b>SEMILLITAS 🌰</b> para sembrar una flor',0); pasoTutorial=1; }
+    },4200);
+  },600);
+}
+if(document.readyState==='complete' || document.readyState==='interactive') iniciar();
+else { document.addEventListener('DOMContentLoaded',iniciar); window.addEventListener('load',iniciar); }
+var ultimoSembrado=0;
+function sembrar(){
+  if(juegoTerminado) return;
+  var ahora=Date.now();
+  if(ahora-ultimoSembrado<250) return;
+  ultimoSembrado=ahora;
+  if(modo!=='semilla'){
+    mostrar('Primero toca <b>SEMILLAS 🌰</b> y luego toca el suelo');
+    return;
+  }
+  if(sembradas>=total) return;
+  var d=document.createElement('div');
+  d.className='tulipan semilla';
+  var idx=tulipanes.length;
+  d.setAttribute('data-idx', idx);
+  var x=(Math.random()*900-450);
+  var z=(Math.random()*900+100);
+  var escala=0.35+(z/1000)*1.6;
+  var size=Math.round(24*escala);
+  d.style.transform='translate3d('+x+'px,0,'+z+'px)';
+  d.innerHTML='<div class="card" style="font-size:'+size+'px"><span class="flor">🌰</span><div class="tallo"></div></div>';
+  var obj={el:d, estado:'semilla', idx:idx};
+  mundo.appendChild(d);
+  tulipanes.push(obj); sembradas++; actualizar();
+  if(tutorial && pasoTutorial===1){
+    mostrar('<b>¡Se sembró! 🌱</b><br>Ahora amorcito, <b>riega la semillita 💧</b><br>Toca el botón de la REGADERA',0);
+    pasoTutorial=2; elegir('regar');
+  } else { mostrar('🌰 ¡Sembrada! Ahora riegala con la REGADERA 💧'); elegir('regar'); }
+}
+function tocarTulipan(t){
+  if(juegoTerminado || !t) return;
+  if(t.estado==='semilla'){
+    if(modo==='regar') regarTulipan(t);
+    else mostrar('Toca REGADERA 💧 para regar esta semilla');
+  }
+  else if(t.estado==='capullo'){
+    seleccionarCapullo(t);
+    mostrar('Esta ya es capullo 🌷 ¡Toca FLORECER! ✨');
+  }
+  else if(t.estado==='regando'){
+    mostrar('Ya la estás regando... espera un poquito 💧');
+  }
+  else if(t.estado==='flor'){
+    mostrar('Esta ya floreció 🌸 ¡Sigue con las demás!');
+  }
+}
+function crearGota(){
+  var g=document.createElement('div'); g.className='gota'; g.textContent='💧';
+  g.style.left=(42+Math.random()*16)+'%'; g.style.top='42%';
+  document.body.appendChild(g);
+  if(g.animate){
+    var anim=g.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(42vh)',opacity:0}],{duration:800,easing:'ease-in'});
+    anim.onfinish=function(){g.remove()};
+  } else {
+    g.style.animation='caerGotaRespaldo .8s linear forwards';
+    setTimeout(function(){g.remove()},850);
+  }
+}
+function regarTulipan(t){
+  if(t.estado!=='semilla') return;
+  t.estado='regando';
+  mini.style.display='block'; mini.textContent='🪴';
+  mini.style.left='22%'; mini.style.top='62%';
+  requestAnimationFrame(function(){ mini.style.left='46%'; mini.style.top='46%'; });
+  setTimeout(function(){ mini.textContent='💧🪴'; for(var i=0;i<6;i++) crearGota(); },750);
+  setTimeout(function(){ mini.style.display='none'; },1700);
+  var florEl=t.el.querySelector('.flor');
+  var tallo=t.el.querySelector('.tallo');
+  setTimeout(function(){ florEl.textContent='🌱'; },550);
+  setTimeout(function(){ florEl.textContent='🌿'; tallo.style.height='1.7em'; },1100);
+  setTimeout(function(){
+    florEl.textContent='🌷';
+    t.estado='capullo'; capullos++;
+    t.el.classList.remove('semilla'); t.el.classList.add('capullo'); actualizar();
+    seleccionarCapullo(t);
+    if(tutorial && pasoTutorial===2){
+      mostrar('<b>¡Ya es capullo! 🌷</b><br>Ahora amor, <b>vamos a hacer que florezca</b><br>Toca el botón FLORECER 🌸',0);
+      pasoTutorial=3;
+    } else { mostrar('🌷 ¡Ya es capullo! Toca FLORECER 🌸'); }
+  },1900);
+}
+var floreciendo=false;
+function florecerCapullo(){
+  if(floreciendo || juegoTerminado) return;
+  var t=null;
+  if(capulloSeleccionado && capulloSeleccionado.estado==='capullo') t=capulloSeleccionado;
+  else {
+    for(var i=0;i<tulipanes.length;i++) if(tulipanes[i].estado==='capullo'){t=tulipanes[i];break;}
+  }
+  if(!t) return;
+  floreciendo=true;
+  setTimeout(function(){floreciendo=false},400);
+  t.estado='flor'; florecidas++; capullos--;
+  if(capulloSeleccionado===t) seleccionarCapullo(null);
+  var florEl=t.el.querySelector('.flor');
+  florEl.textContent=flores[florecidas%5];
+  florEl.style.transform='scale(1.3) rotate(8deg)';
+  t.el.classList.remove('capullo'); t.el.classList.add('flor');
+  mostrar('<b>🌸 ¡FLORECIÓ! Tulipán '+florecidas+'/60 🌸</b><br><span style="font-size:23px;color:#c2185b">“'+frases[florecidas-1]+'”</span>',4500);
+  lluvia(6); actualizar();
+  if(florecidas>=total){
+    juegoTerminado=true;
+    pointers.clear(); moved=false;
+    setTimeout(function(){ cieloFoto.style.opacity='1'; finalEl.style.display='block'; finalEl.scrollTop=0; lluvia(20); },1200);
+  } else {
+    if(tutorial){ tutorial=false; setTimeout(function(){ mostrar('¡Muy bien amorcito! Ya aprendiste 💕<br>Ahora sigue sola hasta los 60...',3000); siguientePaso(); },4600); }
+    else { setTimeout(siguientePaso,1200); }
+  }
+}
+var camPendiente=false;
+function pedirCamara(){
+  if(camPendiente) return;
+  camPendiente=true;
+  requestAnimationFrame(function(){
+    mundo.style.transform='rotateY('+rotY+'deg) rotateX('+tilt+'deg) scale('+zoom+') translate3d('+panX+'px,'+panY+'px,0)';
+    camPendiente=false;
+  });
+}
+pedirCamara();
+var pointers=new Map(), startDist=0, startZoom=1, downX=0, downY=0, moved=false, lastX=0, lastY=0, tapTarget=null, tapTime=0, ultimoTap=0;
+var escena=document.getElementById('escena');
+function buscarTulipanDesde(el){
+  while(el && el!==escena){
+    if(el.classList && el.classList.contains('tulipan')){
+      var idx=parseInt(el.getAttribute('data-idx'),10);
+      return tulipanes[idx];
+    }
+    el=el.parentNode;
+  }
+  return null;
+}
+function resolverTap(x,y){
+  if(juegoTerminado) return;
+  var ahora=Date.now();
+  if(ahora-ultimoTap<200) return;
+  ultimoTap=ahora;
+  var el=document.elementFromPoint(x,y);
+  var tul=buscarTulipanDesde(el);
+  if(tul){ tocarT
